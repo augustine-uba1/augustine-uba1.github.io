@@ -1,0 +1,2049 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Portfolio covering data engineering leadership, architecture, DevOps, analytics, culture and AI development.">
+      
+      
+        <meta name="author" content="Austine Uba">
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../agentic-data-quality-pipeline/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Databricks Retail Sales AI App - Austine Uba | Data, AI and Architecture Portfolio</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#databricks-retail-sales-ai-app" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Austine Uba | Data, AI and Architecture Portfolio" class="md-header__button md-logo" aria-label="Austine Uba | Data, AI and Architecture Portfolio" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Austine Uba | Data, AI and Architecture Portfolio
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Databricks Retail Sales AI App
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../case-studies/" class="md-tabs__link">
+          
+  
+  
+  Case Studies
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../certifications/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Certifications
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../books/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Books & Learning
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../leadership-culture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Leadership & Culture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contact.md" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contact
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Austine Uba | Data, AI and Architecture Portfolio" class="md-nav__button md-logo" aria-label="Austine Uba | Data, AI and Architecture Portfolio" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Austine Uba | Data, AI and Architecture Portfolio
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case Studies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Case Studies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../case-studies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../case-studies/data-engineering-leadership/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Engineering Leadership
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../case-studies/data-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../case-studies/enterprise-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enterprise Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../case-studies/devops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DevOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../case-studies/ai-development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projects
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Databricks Retail Sales AI App
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Databricks Retail Sales AI App
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-i-built-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why I Built This
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#business-scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Business Scenario
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solution-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution Architecture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-design-principle-is-simple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The design principle is simple:
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#technology-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Technology Stack
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project Phases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Project Phases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-1-retail-lakehouse-foundation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1: Retail Lakehouse Foundation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-2-fastapi-app-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2: FastAPI App Shell
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-3-databricks-app-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3: Databricks App Deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-4-genie-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4: Genie Integration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-5-vector-search-rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5: Vector Search RAG
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-6-agentic-orchestration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 6: Agentic Orchestration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-project-demonstrates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What This Project Demonstrates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What This Project Demonstrates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#data-engineering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Engineering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analytics-leadership" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analytics Leadership
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai-development" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI Development
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-and-delivery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps and Delivery
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-design-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Design Decisions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key Design Decisions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#genie-and-vector-search-should-not-compete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Genie and Vector Search Should Not Compete
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-simple-before-going-fully-agentic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start Simple Before Going Fully Agentic
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Start Simple Before Going Fully Agentic">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#use-one-business-scenario-end-to-end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use One Business Scenario End-to-End
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#screenshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Screenshots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lessons-learned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lessons Learned
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#future-improvements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Future Improvements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repository
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentic-data-quality-pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic Data Quality Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../certifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../books/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Books & Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../leadership-culture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Leadership & Culture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contact.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-i-built-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why I Built This
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#business-scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Business Scenario
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solution-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution Architecture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-design-principle-is-simple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The design principle is simple:
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#technology-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Technology Stack
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project Phases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Project Phases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-1-retail-lakehouse-foundation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1: Retail Lakehouse Foundation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-2-fastapi-app-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2: FastAPI App Shell
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-3-databricks-app-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3: Databricks App Deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-4-genie-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4: Genie Integration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-5-vector-search-rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5: Vector Search RAG
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-6-agentic-orchestration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 6: Agentic Orchestration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-project-demonstrates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What This Project Demonstrates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What This Project Demonstrates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#data-engineering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Engineering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analytics-leadership" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analytics Leadership
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai-development" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI Development
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-and-delivery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps and Delivery
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-design-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Design Decisions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key Design Decisions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#genie-and-vector-search-should-not-compete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Genie and Vector Search Should Not Compete
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-simple-before-going-fully-agentic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start Simple Before Going Fully Agentic
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Start Simple Before Going Fully Agentic">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#use-one-business-scenario-end-to-end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use One Business Scenario End-to-End
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#screenshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Screenshots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lessons-learned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lessons Learned
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#future-improvements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Future Improvements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repository
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="databricks-retail-sales-ai-app">Databricks Retail Sales AI App<a class="headerlink" href="#databricks-retail-sales-ai-app" title="Permanent link">&para;</a></h1>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>The <strong>Databricks Retail Sales AI App</strong> is a portfolio project that demonstrates how a modern retail organisation could use Databricks to combine structured analytics, document retrieval, and agentic AI into one user-facing application.</p>
+<p>The project is based on a fictional retail sales company and uses the same retail dataset across the full solution, from lakehouse modelling to Genie analytics, Vector Search retrieval, and agentic orchestration.</p>
+<p>The aim of the project is to show how business users could ask questions such as:</p>
+<ul>
+<li>Which products are driving the most revenue?</li>
+<li>Which stores missed their sales targets?</li>
+<li>Why did sales drop in a region?</li>
+<li>What customer feedback explains the sales trend?</li>
+<li>What actions should the business take next?</li>
+</ul>
+<hr />
+<h2 id="why-i-built-this">Why I Built This<a class="headerlink" href="#why-i-built-this" title="Permanent link">&para;</a></h2>
+<p>Many organisations are trying to move beyond traditional dashboards and reports. Business users increasingly want to ask questions in natural language and receive answers that combine:</p>
+<ul>
+<li>trusted structured data;</li>
+<li>business rules;</li>
+<li>product knowledge;</li>
+<li>policy documents;</li>
+<li>customer feedback;</li>
+<li>and recommended actions.</li>
+</ul>
+<p>This project explores how that can be achieved using Databricks-native capabilities.</p>
+<p>It also demonstrates my ability to move from architecture thinking into practical delivery.</p>
+<hr />
+<h2 id="business-scenario">Business Scenario<a class="headerlink" href="#business-scenario" title="Permanent link">&para;</a></h2>
+<p>The fictional company is a retail sales business with stores, products, customers, inventory, promotions, returns, and sales targets.</p>
+<p>Business users need to understand sales performance, identify risks, investigate product issues, and make faster commercial decisions.</p>
+<p>Example questions include:</p>
+<blockquote>
+<p>Why did sales drop in Manchester stores last month?</p>
+<p>Which products are trending but currently low in stock?</p>
+<p>Which stores missed their Q1 sales target?</p>
+<p>Are customers complaining about products with high return rates?</p>
+<p>What should we do to improve sales performance in the North West?</p>
+</blockquote>
+<hr />
+<h2 id="solution-architecture">Solution Architecture<a class="headerlink" href="#solution-architecture" title="Permanent link">&para;</a></h2>
+<p>The solution follows this high-level pattern:</p>
+<div class="highlight"><pre><span></span><code>User
+  |
+  v
+Databricks App
+  |
+  v
+Agent Orchestrator
+  |
+  |----&gt; Genie Space
+  |        - Structured analytics
+  |        - Natural language to SQL
+  |        - Sales, inventory, returns, targets
+  |
+  |----&gt; Vector Search RAG
+  |        - Product documents
+  |        - Customer feedback
+  |        - Sales playbooks
+  |        - Retail policies
+  |
+  v
+Final Answer
+  - Business explanation
+  - SQL-backed insight
+  - Retrieved supporting context
+  - Recommended action
+</code></pre></div>
+<h2 id="the-design-principle-is-simple">The design principle is simple:<a class="headerlink" href="#the-design-principle-is-simple" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Databricks App</td>
+<td>User-facing application experience</td>
+</tr>
+<tr>
+<td>Unity Catalog</td>
+<td>Governance foundation for tables, views and AI assets</td>
+</tr>
+<tr>
+<td>Genie</td>
+<td>Natural language analytics over structured retail data</td>
+</tr>
+<tr>
+<td>Vector Search</td>
+<td>Retrieval over product, policy and feedback knowledge</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>Adds business context from unstructured knowledge</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>Decides whether to use Genie, Vector Search, or both</td>
+</tr>
+<tr>
+<td>FastAPI</td>
+<td>Backend API layer for the app</td>
+</tr>
+</tbody>
+</table>
+<h2 id="technology-stack">Technology Stack<a class="headerlink" href="#technology-stack" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data Platform</td>
+<td>Databricks</td>
+</tr>
+<tr>
+<td>Governance</td>
+<td>Unity Catalog</td>
+</tr>
+<tr>
+<td>App Layer</td>
+<td>Databricks Apps</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>Python, FastAPI</td>
+</tr>
+<tr>
+<td>Structured Analytics</td>
+<td>Databricks AI/BI Genie</td>
+</tr>
+<tr>
+<td>Retrieval</td>
+<td>Databricks Vector Search</td>
+</tr>
+<tr>
+<td>AI Pattern</td>
+<td>RAG and agentic orchestration</td>
+</tr>
+<tr>
+<td>Data Storage</td>
+<td>Delta tables</td>
+</tr>
+<tr>
+<td>Source Control</td>
+<td>GitHub</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>Web app UI</td>
+</tr>
+</tbody>
+</table>
+<h2 id="project-phases">Project Phases<a class="headerlink" href="#project-phases" title="Permanent link">&para;</a></h2>
+<h3 id="phase-1-retail-lakehouse-foundation">Phase 1: Retail Lakehouse Foundation<a class="headerlink" href="#phase-1-retail-lakehouse-foundation" title="Permanent link">&para;</a></h3>
+<p>Created the core retail data model using a medallion-style structure.</p>
+<p>The lakehouse includes:</p>
+<ul>
+<li>Bronze retail source tables</li>
+<li>Silver transformed tables</li>
+<li>Gold analytics views</li>
+<li>AI-ready knowledge tables</li>
+</ul>
+<p>The structured data supports sales, stores, products, customers, inventory, returns, promotions, and targets.</p>
+<h3 id="phase-2-fastapi-app-shell">Phase 2: FastAPI App Shell<a class="headerlink" href="#phase-2-fastapi-app-shell" title="Permanent link">&para;</a></h3>
+<p>Created the initial application shell using FastAPI.</p>
+<p>The app includes:</p>
+<ul>
+<li>homepage layout;</li>
+<li>retail KPI placeholders;</li>
+<li>API endpoints;</li>
+<li>static frontend assets;</li>
+<li>project roadmap section;</li>
+<li>placeholders for Genie, RAG and agentic functionality.</li>
+</ul>
+<p>This phase established the application foundation before integrating Databricks AI capabilities.</p>
+<h3 id="phase-3-databricks-app-deployment">Phase 3: Databricks App Deployment<a class="headerlink" href="#phase-3-databricks-app-deployment" title="Permanent link">&para;</a></h3>
+<p>Deployed the application to Databricks Apps.</p>
+<p>This proved that the app could run inside the Databricks environment and later connect securely to Databricks resources.</p>
+<h3 id="phase-4-genie-integration">Phase 4: Genie Integration<a class="headerlink" href="#phase-4-genie-integration" title="Permanent link">&para;</a></h3>
+<p>Integrated Databricks Genie into the application.</p>
+<p>This allows users to ask structured sales questions in natural language.</p>
+<p>Example questions:</p>
+<blockquote>
+<p>What were the top 10 products by revenue?
+Which stores missed their sales target?
+Which product categories had the highest return rate?
+Show weekly sales trend for the last 12 weeks.
+Which promotions generated the highest uplift?</p>
+</blockquote>
+<p>Genie handles the structured analytics part of the solution by translating business questions into SQL-backed answers.</p>
+<h3 id="phase-5-vector-search-rag">Phase 5: Vector Search RAG<a class="headerlink" href="#phase-5-vector-search-rag" title="Permanent link">&para;</a></h3>
+<p>Created a retrieval layer using Databricks Vector Search.</p>
+<p>This supports questions that require context from unstructured or semi-structured business knowledge, such as:</p>
+<ul>
+<li>product descriptions;</li>
+<li>return policies;</li>
+<li>promotion rules;</li>
+<li>store operating notes;</li>
+<li>customer feedback;</li>
+<li>sales playbooks.</li>
+</ul>
+<p>Example RAG questions:</p>
+<blockquote>
+<p>What is the return policy for damaged electronics?
+Summarise customer complaints about winter jackets.
+What does the sales playbook say about upselling accessories?
+Which product categories have common complaints about sizing?</p>
+</blockquote>
+<p>This phase demonstrates how unstructured knowledge can be made available to AI-powered applications.</p>
+<h3 id="phase-6-agentic-orchestration">Phase 6: Agentic Orchestration<a class="headerlink" href="#phase-6-agentic-orchestration" title="Permanent link">&para;</a></h3>
+<p>Built an agentic process that decides which tool to use depending on the user’s question.</p>
+<p>The agent follows this logic:</p>
+<div class="highlight"><pre><span></span><code>Structured analytics question
+  -&gt; Use Genie
+
+Knowledge or document question
+  -&gt; Use Vector Search RAG
+
+Mixed business question
+  -&gt; Use both Genie and Vector Search
+  ```
+
+  Example mixed question:
+
+&gt; Sales for running shoes dropped in the North West last month. Explain why and recommend what we should do.
+
+The agent can:
+
+1. Ask Genie for sales trend by product, category and region.
+1. Ask Genie for stock levels and return rates.
+1. Search Vector Search for customer feedback.
+1. Search product or sales playbook knowledge.
+1. Combine the results into a business recommendation.
+
+## Example User Journey
+
+A user asks:
+
+&gt;&gt; Why did running shoe sales drop in the North West last month?
+
+The app sends the question to the agent.
+
+The agent decides that this is a mixed question because it requires both structured analytics and business context.
+
+The agent then:
+
+1. Uses Genie to analyse sales performance.
+1. Uses Genie to check stock levels and return rates.
+1. Uses Vector Search to retrieve customer feedback.
+1. Combines the results into a clear explanation.
+1. Returns recommended actions.
+
+Example final answer:
+
+```text
+Running shoe sales in the North West dropped month-on-month.
+
+The likely drivers are:
+
+- stock availability fell below reorder threshold in several stores;
+- the previous promotion ended before the drop;
+- customer feedback mentioned sizing issues for two top-selling products;
+- return rates increased during the same period.
+
+Recommended actions:
+
+- replenish stock in affected stores;
+- relaunch a targeted promotion for top products;
+- review sizing guidance on product pages;
+- monitor return reasons over the next two weeks.
+</code></pre></div>
+<h2 id="what-this-project-demonstrates">What This Project Demonstrates<a class="headerlink" href="#what-this-project-demonstrates" title="Permanent link">&para;</a></h2>
+<p>This project demonstrates several capabilities that are relevant to modern data and AI leadership.</p>
+<h3 id="data-engineering">Data Engineering<a class="headerlink" href="#data-engineering" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Designing a retail lakehouse model</li>
+<li>Creating reusable Delta tables and views</li>
+<li>Structuring data for analytics and AI use cases</li>
+<li>Separating structured data from AI knowledge assets</li>
+</ul>
+<h3 id="data-architecture">Data Architecture<a class="headerlink" href="#data-architecture" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Applying medallion architecture principles</li>
+<li>Creating business-friendly gold views</li>
+<li>Designing for governance through Unity Catalog</li>
+<li>Supporting multiple consumption patterns from the same data foundation</li>
+</ul>
+<h3 id="analytics-leadership">Analytics Leadership<a class="headerlink" href="#analytics-leadership" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Enabling natural language analytics</li>
+<li>Designing user journeys around business questions</li>
+<li>Connecting KPIs to operational decisions</li>
+<li>Showing how AI can support commercial decision-making</li>
+</ul>
+<h3 id="ai-development">AI Development<a class="headerlink" href="#ai-development" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Building a RAG pattern using Vector Search</li>
+<li>Creating an agentic orchestration process</li>
+<li>Combining structured and unstructured context</li>
+<li>Designing AI experiences that support business users</li>
+</ul>
+<h3 id="devops-and-delivery">DevOps and Delivery<a class="headerlink" href="#devops-and-delivery" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Building the solution incrementally across phases</li>
+<li>Using GitHub for version control</li>
+<li>Keeping each phase testable and demonstrable</li>
+<li>Creating a portfolio-ready application</li>
+</ul>
+<h2 id="key-design-decisions">Key Design Decisions<a class="headerlink" href="#key-design-decisions" title="Permanent link">&para;</a></h2>
+<h3 id="genie-and-vector-search-should-not-compete">Genie and Vector Search Should Not Compete<a class="headerlink" href="#genie-and-vector-search-should-not-compete" title="Permanent link">&para;</a></h3>
+<p>Genie and Vector Search solve different problems.</p>
+<p>Genie is best for structured analytics over governed tables.</p>
+<p>Vector Search is best for retrieving relevant context from text, policies, product knowledge, customer feedback and documents.</p>
+<p>The agent acts as the decision layer that chooses the right tool for the question.</p>
+<h2 id="start-simple-before-going-fully-agentic">Start Simple Before Going Fully Agentic<a class="headerlink" href="#start-simple-before-going-fully-agentic" title="Permanent link">&para;</a></h2>
+<p>The project was intentionally built in phases.</p>
+<p>This made it easier to prove each capability separately before combining them:</p>
+<ul>
+<li>Build the lakehouse.</li>
+<li>Build the app shell.</li>
+<li>Deploy the app.</li>
+<li>Add Genie.</li>
+<li>Add Vector Search.</li>
+<li>Add the agent.</li>
+<li>Integrate everything into the user experience.</li>
+</ul>
+<p>This mirrors how I would approach delivery in a real organisation: prove the foundation first, then add more advanced AI capability.</p>
+<p>The key is delivering value fast, and iterating though development phases.</p>
+<h3 id="use-one-business-scenario-end-to-end">Use One Business Scenario End-to-End<a class="headerlink" href="#use-one-business-scenario-end-to-end" title="Permanent link">&para;</a></h3>
+<p>The same retail scenario is used across the entire project.</p>
+<p>This makes the project easier to explain and keeps the architecture coherent.</p>
+<p>The same business data supports:</p>
+<ul>
+<li>dashboards;</li>
+<li>natural language analytics;</li>
+<li>retrieval;</li>
+<li>recommendations;</li>
+<li>and agentic decision-making.</li>
+</ul>
+<h2 id="screenshots">Screenshots<a class="headerlink" href="#screenshots" title="Permanent link">&para;</a></h2>
+<p><img alt="Retail AI App Homepage" src="../../assets/images/databricks-app-with-agentic-QandA.png" /></p>
+<p><img alt="Retail AI App" src="../../assets/images/databricks-app-with-agentic-QandA2.png" /></p>
+<p><img alt="Retail AI App" src="../../assets/images/databricks-app-with-agentic-QandA3.png" /></p>
+<p><img alt="Databricks Genie" src="../../assets/images/databricks-genie-chat.png" /></p>
+<p><img alt="Databricks Genie Monitor Page" src="../../assets/images/databricks-genie-monitoring.png" /></p>
+<p><img alt="Vector Search" src="../../assets/images/databricks-vector-search.png" /></p>
+<p><img alt="Vector Search Managed Index" src="../../assets/images/self-managed-index.png" /></p>
+<p><img alt="FAST API docs" src="../../assets/images/API-docs-swagger.png" /></p>
+<h2 id="lessons-learned">Lessons Learned<a class="headerlink" href="#lessons-learned" title="Permanent link">&para;</a></h2>
+<p>This project helped reinforce several lessons:</p>
+<ul>
+<li>AI projects still need strong data foundations.</li>
+<li>Natural language analytics is only useful when the underlying data is well-modelled.</li>
+<li>RAG works best when source knowledge is clean, chunked and well-described.</li>
+<li>Agentic workflows should start with simple routing before becoming complex.</li>
+<li>A good AI application should explain its answer, not just return a result.</li>
+<li>Governance and security need to be considered from the start.</li>
+</ul>
+<h2 id="future-improvements">Future Improvements<a class="headerlink" href="#future-improvements" title="Permanent link">&para;</a></h2>
+<p>Potential future improvements include:</p>
+<ul>
+<li>Add authentication-aware user experiences.</li>
+<li>Add conversation history.</li>
+<li>Add response evaluation.</li>
+<li>Add answer citations from retrieved chunks.</li>
+<li>Add better frontend design.</li>
+<li>Add monitoring for AI responses.</li>
+<li>Add more advanced multi-agent orchestration.</li>
+<li>Add CI/CD deployment automation.</li>
+<li>Add cost controls for AI and Vector Search resources.</li>
+</ul>
+<h2 id="repository">Repository<a class="headerlink" href="#repository" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/augustine-uba1/retail-ai-lakehouse-databricks">GitHub repository</a></p>
+<h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
+<p>This is an active portfolio project and will continue to evolve as I improve the application, documentation, and AI orchestration layer.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
