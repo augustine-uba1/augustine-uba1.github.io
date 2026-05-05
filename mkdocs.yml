@@ -1,0 +1,40 @@
+site_name: Austine Uba | Data, AI and Architecture Portfolio
+site_description: Portfolio covering data engineering leadership, architecture, DevOps, analytics, culture and AI development.
+site_author: Austine Uba
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+nav:
+  - Home: index.md
+  - Case Studies:
+      - Overview: case-studies/index.md
+      - Data Engineering Leadership: case-studies/data-engineering-leadership.md
+      - Data Architecture: case-studies/data-architecture.md
+      - Enterprise Architecture: case-studies/enterprise-architecture.md
+      - DevOps: case-studies/devops.md
+      - AI Development: case-studies/ai-development.md
+  - Projects:
+      - Overview: projects/index.md
+      - Databricks Retail Sales AI App: projects/databricks-retail-sales-ai-app.md
+      - Agentic Data Quality Pipeline: projects/agentic-data-quality-pipeline.md
+  - Certifications: certifications.md
+  - Books & Learning: books.md
+  - Leadership & Culture: leadership-culture.md
+  - Contact: contact.md
+
+markdown_extensions:
+  - admonition
+  - toc:
+      permalink: true
+  - tables
+  - fenced_code
+  - pymdownx.superfences
+  - pymdownx.highlight
